@@ -1,6 +1,6 @@
 """Builds assets/profile.svg and assets/shooter.svg from real GitHub data."""
-import io, json, os, urllib.request, datetime
-from html import escape
+import io, json, os, re, urllib.request, datetime
+from html import escape, unescape
 from PIL import Image, ImageOps
 
 LOGIN = os.environ.get("LOGIN", "froxtq")
@@ -33,6 +33,20 @@ def fetch():
             return user, repos
         after = page["pageInfo"]["endCursor"]
 
+VERCEL = "https://github-readme-stats-mu-ten-76.vercel.app/api/top-langs/"
+
+def vercel_langs():
+    """Language names, largest first, read from the self-hosted card (it sees private repos)."""
+    url = f"{VERCEL}?username={LOGIN}&layout=compact&langs_count=8&exclude_repo={LOGIN}"
+    try:
+        svg = urllib.request.urlopen(url, timeout=30).read().decode()
+    except OSError as e:
+        print("Vercel unavailable:", e)
+        return []
+    found = re.findall(r'data-testid="lang-name"[^>]*>\s*(.+?)\s+([\d.]+)%', svg)
+    print("Vercel languages:", found)
+    return [unescape(n) for n, p in sorted(found, key=lambda f: -float(f[1]))]
+
 def text(x, y, s, size=13, fill=DIM, anchor="start", font=MONO, extra=""):
     return (f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{fill}" '
             f'text-anchor="{anchor}" {extra}>{escape(str(s))}</text>')
@@ -54,7 +68,7 @@ def profile(user, repos):
     for r in own:
         for e in r["languages"]["edges"]:
             langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
-    top = sorted(langs, key=langs.get, reverse=True)
+    top = vercel_langs() or sorted(langs, key=langs.get, reverse=True)
     private = sum(r["isPrivate"] for r in repos)
     count = f"{len(repos)-private} public" + (f" + {private} private" if private else "")
     rows = [("AUTHOR", LOGIN), ("REPOSITORIES", count),
