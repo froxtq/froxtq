@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" width="1200" height="160">
+<style>
+.g{animation:breathe 4s ease-in-out infinite}
+.w1{animation:sway 8s ease-in-out infinite}
+.w2{animation:sway 8s ease-in-out -4s infinite}
+@keyframes breathe{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes sway{50%{transform:translateY(9px)}}
+</style>
+<defs>
+<linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#0d1117"/><stop offset=".22" stop-color="#2b2f36"/><stop offset=".78" stop-color="#2b2f36"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+<linearGradient id="b" x1="0" x2="1"><stop offset=".15" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M0 0H1200V112C900 160 620 96 340 110S80 140 0 132Z"/>
+<path class="g" fill="url(#b)" d="M0 0H1200V112C900 160 620 96 340 110S80 140 0 132Z"/>
+<path class="w1" fill="url(#a)" opacity=".6" d="M0 0H1200V100C960 70 780 150 540 130S180 90 0 120Z"/>
+<path class="w2 g" fill="url(#b)" opacity=".5" d="M0 0H1200V118C980 140 760 85 520 100S160 148 0 116Z"/>
+</svg>
