@@ -1,0 +1,5 @@
+svg{--bg-0:#0d1117;--bg-1:#30363d;--text-0:#fff;--text-1:#c9d1d9;--color-0:#fff;--color-1:#fff;--color-2:#b1bac4;--color-3:#6e7681}
+#total-solved-ring{stroke:#fff}
+#easy-solved-progress{stroke:#fff}
+#medium-solved-progress{stroke:#b1bac4}
+#hard-solved-progress{stroke:#6e7681}
