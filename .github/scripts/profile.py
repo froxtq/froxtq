@@ -47,6 +47,18 @@ def vercel_langs():
     print("Vercel languages:", found)
     return [unescape(n) for n, p in sorted(found, key=lambda f: -float(f[1]))]
 
+def vercel_stats():
+    """Totals from the self-hosted stats card (counts private repos too)."""
+    url = VERCEL.replace("top-langs/", "") + f"?username={LOGIN}&count_private=true&include_all_commits=true&show_icons=true"
+    try:
+        svg = urllib.request.urlopen(url, timeout=30).read().decode()
+    except OSError as e:
+        print("Vercel stats unavailable:", e)
+        return {}
+    found = {k: unescape(v).strip() for k, v in re.findall(r'data-testid="(stars|commits|prs|issues|contribs)"[^>]*>([^<]+)<', svg)}
+    print("Vercel stats:", found)
+    return found
+
 def text(x, y, s, size=13, fill=DIM, anchor="start", font=MONO, extra=""):
     return (f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{fill}" '
             f'text-anchor="{anchor}" {extra}>{escape(str(s))}</text>')
@@ -71,10 +83,12 @@ def profile(user, repos):
     top = vercel_langs() or sorted(langs, key=langs.get, reverse=True)
     private = sum(r["isPrivate"] for r in repos)
     count = f"{len(repos)-private} public" + (f" + {private} private" if private else "")
-    rows = [("AUTHOR", LOGIN), ("REPOSITORIES", count),
-            ("STARS EARNED", sum(r["stargazerCount"] for r in repos)),
+    vs = vercel_stats()
+    rows = [("REPOSITORIES", count),
+            ("COMMITS", vs.get("commits", "-")),
+            ("PULL REQUESTS", vs.get("prs", "-")),
+            ("STARS EARNED", vs.get("stars", sum(r["stargazerCount"] for r in repos))),
             ("FOLLOWERS", user["followers"]["totalCount"]),
-            ("CONTRIBUTIONS / YEAR", user["contributionsCollection"]["contributionCalendar"]["totalContributions"]),
             ("PRIMARY STACK", top[0] if top else "-")]
     b = [rule(36, 26, 964, 4), rule(36, 34, 964),
          text(36, 60, "@" + LOGIN.upper()),
