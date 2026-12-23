@@ -1,9 +1,6 @@
 <img src="assets/banner.svg" width="100%" alt="">
 
-<p align="center">
-  <img width="58%" align="middle" alt="froxtq" src="assets/wordmark.svg">
-  <img width="40%" align="middle" alt="ASCII art" src="assets/art.svg">
-</p>
+<p align="center"><img src="assets/wordmark.svg" width="100%" alt="froxtq"></p>
 
 <p align="center"><img src="assets/profile.svg" width="100%" alt="GitHub profile"></p>
 
