@@ -4,7 +4,7 @@ from html import escape, unescape
 from PIL import Image, ImageOps
 
 LOGIN = os.environ.get("LOGIN", "froxtq")
-BG, LINE, DIM, FG = "#121212", "#3a3a3a", "#8a8a8a", "#f0f0f0"
+BG, LINE, DIM, FG = "#000000", "#3a3a3a", "#8a8a8a", "#f0f0f0"
 MONO = "Menlo,Consolas,'DejaVu Sans Mono',monospace"
 SERIF = "Georgia,'Times New Roman',serif"
 
