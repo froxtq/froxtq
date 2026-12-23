@@ -12,6 +12,6 @@
 </defs>
 <path fill="url(#a)" d="M0 0H1200V112C900 160 620 96 340 110S80 140 0 132Z"/>
 <path class="g" fill="url(#b)" d="M0 0H1200V112C900 160 620 96 340 110S80 140 0 132Z"/>
-<path class="w1" fill="url(#a)" opacity=".6" d="M0 0H1200V100C960 70 780 150 540 130S180 90 0 120Z"/>
-<path class="w2 g" fill="url(#b)" opacity=".5" d="M0 0H1200V118C980 140 760 85 520 100S160 148 0 116Z"/>
+<path class="w1" fill="url(#a)" opacity=".6" d="M0 -20H1200V100C960 70 780 150 540 130S180 90 0 120Z"/>
+<path class="w2 g" fill="url(#b)" opacity=".5" d="M0 -20H1200V118C980 140 760 85 520 100S160 148 0 116Z"/>
 </svg>
